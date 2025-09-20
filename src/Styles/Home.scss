@@ -1,0 +1,549 @@
+@import "../assets/Fonts/fonts.scss";
+
+// Variables
+$primary-gradient: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+$card-bg: rgba(255, 255, 255, 0.1);
+$card-hover-bg: rgba(255, 255, 255, 0.15);
+$text-color: #fff;
+$accent-color: #4fc3f7;
+$shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+$border-radius: 12px;
+$transition: all 0.3s ease;
+
+// Mixins
+@mixin glassmorphism {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: $shadow;
+}
+
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.home-container {
+  background: $primary-gradient;
+  min-height: 100vh;
+  width: 100%;
+  padding: 2rem;
+  box-sizing: border-box;
+  color: $text-color;
+  font-family: $font-family-regular, sans-serif;
+
+  
+  .dashboard-wrapper {
+    max-width: 1400px;
+    margin: 0 auto;
+    animation: fadeIn 0.5s ease-in-out;
+  }
+  
+  .dashboard-title {
+    font-size: 2.2rem;
+
+    margin-bottom: 2rem;
+    text-align: center;
+    color: $text-color;
+    position: relative;
+    padding-bottom: 1rem;
+    letter-spacing: 0.5px;
+
+    &:after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 4px;
+      background: $accent-color;
+      border-radius: 2px;
+    }
+  }
+  
+  // Summary Cards
+  .summary-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    
+    .summary-card {
+      @include glassmorphism;
+      border-radius: $border-radius;
+      padding: 1.5rem;
+      transition: $transition;
+      overflow: hidden;
+      position: relative;
+      
+      &:hover {
+        transform: translateY(-5px);
+        background: $card-hover-bg;
+      }
+      
+      &:after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+      }
+      
+      .card-icon {
+        @include flex-center;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        font-size: 1.5rem;
+        margin-bottom: 0.75rem;
+        
+        i {
+          color: $text-color;
+        }
+      }
+      
+      .total-icon {
+        background: linear-gradient(45deg, #00c9ff, #92fe9d);
+        
+        & + .card-content:after {
+          background: linear-gradient(45deg, #00c9ff, #92fe9d);
+        }
+      }
+      
+      .category-icon {
+        background: linear-gradient(45deg, #fa709a, #fee140);
+        
+        & + .card-content:after {
+          background: linear-gradient(45deg, #fa709a, #fee140);
+        }
+      }
+      
+      .transactions-icon {
+        background: linear-gradient(45deg, #b465da, #cf6cc9);
+        
+        & + .card-content:after {
+          background: linear-gradient(45deg, #b465da, #cf6cc9);
+        }
+      }
+      
+      .card-content {
+        position: relative;
+        
+        h3 {
+          font-size: 1rem;
+          font-weight: 500;
+          margin-bottom: 0.5rem;
+          opacity: 0.9;
+        }
+        
+        .card-value {
+          font-size: 1.8rem;
+          margin: 0;
+        }
+        
+        &:after {
+          content: '';
+          position: absolute;
+          bottom: -1.5rem;
+          left: -1.5rem;
+          width: calc(100% + 3rem);
+          height: 4px;
+        }
+      }
+    }
+  }
+  
+  // Charts Section
+  .charts-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 600px), 1fr));
+    gap: 2rem;
+    
+    .chart-container, .transactions-container {
+      @include glassmorphism;
+      border-radius: $border-radius;
+      padding: 1.5rem;
+      transition: $transition;
+      
+      h2 {
+        font-size: 1.3rem;
+        margin-bottom: 1.5rem;
+        padding-bottom: 0.75rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        position: relative;
+        
+        &:after {
+          content: '';
+          position: absolute;
+          bottom: -1px;
+          left: 0;
+          width: 60px;
+          height: 3px;
+          background: $accent-color;
+          border-radius: 1.5px;
+        }
+      }
+    }
+    
+    .chart-wrapper {
+      width: 100%;
+      height: 400px;
+      @include flex-center;
+      position: relative;
+      
+      canvas {
+        max-width: 100%;
+        max-height: 100%;
+      }
+      
+      .no-data {
+        font-size: 1.2rem;
+        color: rgba(255, 255, 255, 0.7);
+        text-align: center;
+        font-style: italic;
+      }
+    }
+    
+    // Transactions List
+    .transactions-container {
+      .transactions-list {
+        max-height: 400px;
+        overflow-y: auto;
+        padding-right: 0.5rem;
+        
+        &::-webkit-scrollbar {
+          width: 6px;
+        }
+        
+        &::-webkit-scrollbar-track {
+          background: rgba(255, 255, 255, 0.05);
+          border-radius: 3px;
+        }
+        
+        &::-webkit-scrollbar-thumb {
+          background: rgba(255, 255, 255, 0.2);
+          border-radius: 3px;
+        }
+        
+        .transaction-item {
+          @include flex-between;
+          padding: 1rem;
+          border-radius: 8px;
+          margin-bottom: 0.75rem;
+          background: rgba(255, 255, 255, 0.05);
+          transition: $transition;
+          
+          &:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(5px);
+          }
+          
+          .transaction-category {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            @include flex-center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #fff;
+            flex-shrink: 0;
+          }
+          
+          .transaction-details {
+            flex-grow: 1;
+            margin: 0 1rem;
+            overflow: hidden;
+            
+            .transaction-title {
+              font-size: 1rem;
+              font-weight: 500;
+              margin-bottom: 0.25rem;
+              white-space: nowrap;
+              overflow: hidden;
+              text-overflow: ellipsis;
+            }
+            
+            .transaction-date {
+              font-size: 0.85rem;
+              opacity: 0.7;
+            }
+          }
+          
+          .transaction-amount {
+            font-size: 1.1rem;
+
+            color: #fff;
+            flex-shrink: 0;
+          }
+        }
+      }
+      
+      .no-data {
+        font-size: 1.2rem;
+        color: rgba(255, 255, 255, 0.7);
+        text-align: center;
+        font-style: italic;
+        padding: 2rem 0;
+      }
+    }
+  }
+}
+
+// Loading Animation
+.homeLoader {
+  @include flex-center;
+  margin: 3rem auto;
+  position: relative;
+  width: fit-content;
+  
+  &:before {
+    content: "FINANCE";
+    font-size: 3rem;
+
+    font-weight: bold;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.8);
+    background: 
+      linear-gradient(90deg, $accent-color 0%, #92fe9d 100%) 
+      var(--x, 0)/ var(--w, 0) 100%
+      no-repeat;
+    -webkit-background-clip: text;
+    animation: fillText 3s infinite;
+  }
+  
+  &:after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, $accent-color 0%, #92fe9d 100%);
+    transform-origin: left;
+    transform: scaleX(0);
+    animation: fillLine 3s infinite;
+  }
+}
+
+@keyframes fillText {
+  0% { --w: 0; }
+  100% { --w: 100%; }
+}
+
+@keyframes fillLine {
+  0% { transform: scaleX(0); }
+  100% { transform: scaleX(1); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+// Responsiveness
+@media screen and (max-width: 1200px) {
+  .home-container {
+    padding: 1.5rem;
+    
+    .dashboard-title {
+      font-size: 2rem;
+    }
+    
+    .summary-cards {
+      gap: 1rem;
+    }
+    
+    .charts-section {
+      gap: 1.5rem;
+    }
+  }
+}
+
+@media screen and (max-width: 992px) {
+  .home-container {
+    padding: 1.2rem;
+    
+    .dashboard-title {
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .summary-card {
+      .card-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 1.2rem;
+      }
+      
+      .card-content {
+        .card-value {
+          font-size: 1.5rem;
+        }
+      }
+    }
+    
+    .charts-section {
+      .chart-wrapper {
+        height: 350px;
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .home-container {
+    padding: 1rem;
+    
+    .dashboard-title {
+      font-size: 1.6rem;
+    }
+    
+    .summary-cards {
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+    
+    .charts-section {
+      .chart-container, .transactions-container {
+        padding: 1.2rem;
+        
+        h2 {
+          font-size: 1.2rem;
+        }
+      }
+      
+      .chart-wrapper {
+        height: 300px;
+      }
+      
+      .transactions-container {
+        .transaction-item {
+          padding: 0.8rem;
+          
+          .transaction-category {
+            width: 35px;
+            height: 35px;
+            font-size: 1rem;
+          }
+          
+          .transaction-details {
+            margin: 0 0.75rem;
+          }
+          
+          .transaction-amount {
+            font-size: 1rem;
+          }
+        }
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 576px) {
+  .home-container {
+    padding: 0.75rem;
+    
+    .dashboard-title {
+      font-size: 1.4rem;
+      margin-bottom: 1.2rem;
+      
+      &:after {
+        width: 80px;
+        height: 3px;
+      }
+    }
+    
+    .summary-cards {
+      grid-template-columns: 1fr;
+      gap: 0.8rem;
+      
+      .summary-card {
+        padding: 1rem;
+        @include flex-between;
+        
+        .card-icon {
+          margin-bottom: 0;
+          width: 45px;
+          height: 45px;
+          font-size: 1rem;
+        }
+        
+        .card-content {
+          text-align: right;
+          
+          h3 {
+            font-size: 0.9rem;
+            margin-bottom: 0.25rem;
+          }
+          
+          .card-value {
+            font-size: 1.3rem;
+          }
+        }
+      }
+    }
+    
+    .charts-section {
+      gap: 1rem;
+      
+      .chart-container, .transactions-container {
+        padding: 1rem;
+        
+        h2 {
+          font-size: 1.1rem;
+          margin-bottom: 1rem;
+        }
+      }
+      
+      .chart-wrapper {
+        height: 250px;
+      }
+      
+      .transactions-container {
+        .transactions-list {
+          max-height: 300px;
+        }
+        
+        .transaction-item {
+          padding: 0.7rem;
+          
+          .transaction-category {
+            width: 32px;
+            height: 32px;
+            font-size: 0.9rem;
+          }
+          
+          .transaction-details {
+            .transaction-title {
+              font-size: 0.9rem;
+            }
+            
+            .transaction-date {
+              font-size: 0.75rem;
+            }
+          }
+          
+          .transaction-amount {
+            font-size: 0.9rem;
+          }
+        }
+      }
+    }
+  }
+  
+  .homeLoader {
+    &:before {
+      font-size: 2.2rem;
+    }
+  }
+}
